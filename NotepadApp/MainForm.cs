@@ -184,7 +184,7 @@ namespace NotepadApp
             rtbIcerik.Text = not.Icerik;
             cmbKategori.Text = not.Kategori;
             lblTarih.Text = "Olusturma: " + not.OlusturmaTarihi.ToString("dd.MM.yyyy HH:mm") +
-                            "     Son duzenleme: " + not.DuzenlemeTarihi.ToString("dd.MM.yyyy HH:mm");
+                            "\nSon duzenleme: " + not.DuzenlemeTarihi.ToString("dd.MM.yyyy HH:mm");
             yukleniyor = false;
 
             degisiklikVar = false;

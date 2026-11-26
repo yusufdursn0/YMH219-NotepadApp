@@ -160,7 +160,7 @@ namespace NotepadApp
             //
             txtAra.Location = new Point(75, 23);
             txtAra.Name = "txtAra";
-            txtAra.PlaceholderText = "Baslik veya icerikte ara";
+            txtAra.PlaceholderText = "Baslik, icerik veya kategoride ara";
             txtAra.Size = new Size(215, 23);
             txtAra.TabIndex = 0;
             txtAra.TextChanged += txtAra_TextChanged;
@@ -254,7 +254,7 @@ namespace NotepadApp
             //
             lblTarih.AutoSize = true;
             lblTarih.ForeColor = Color.DimGray;
-            lblTarih.Location = new Point(285, 62);
+            lblTarih.Location = new Point(290, 54);
             lblTarih.Name = "lblTarih";
             lblTarih.Text = "Yeni not";
             //

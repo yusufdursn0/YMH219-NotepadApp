@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 
 namespace NotepadApp
@@ -13,7 +14,9 @@ namespace NotepadApp
 
         private static readonly JsonSerializerOptions jsonAyarlari = new JsonSerializerOptions
         {
-            WriteIndented = true   // dosya okunakli olsun
+            WriteIndented = true,   // dosya okunakli olsun
+            // Turkce karakterler ö gibi degil, oldugu gibi yazilsin
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         };
 
         // Varsayilan kayit dosyasi: %AppData%\YMH219-NotepadApp\notlar.json
@@ -49,7 +52,7 @@ namespace NotepadApp
         }
 
         /// <summary>
-        /// Baslik veya icerikte arama yapar, kategori bos degilse ona gore de filtreler.
+        /// Baslik, icerik veya kategoride arama yapar, kategori bos degilse ona gore de filtreler.
         /// </summary>
         public List<Not> Ara(string aranan, string kategori)
         {
@@ -60,7 +63,8 @@ namespace NotepadApp
             {
                 bool metinUygun = aranan == "" ||
                     not.Baslik.Contains(aranan, StringComparison.CurrentCultureIgnoreCase) ||
-                    not.Icerik.Contains(aranan, StringComparison.CurrentCultureIgnoreCase);
+                    not.Icerik.Contains(aranan, StringComparison.CurrentCultureIgnoreCase) ||
+                    not.Kategori.Contains(aranan, StringComparison.CurrentCultureIgnoreCase);
 
                 bool kategoriUygun = string.IsNullOrEmpty(kategori) || not.Kategori == kategori;
 
